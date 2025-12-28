@@ -1,0 +1,88 @@
+[server]
+host = "127.0.0.1"
+port = 8080
+
+[database]
+# SQLite database path
+path = "data/martinview.db"
+
+[media]
+# Paths para suas pastas de mídia no WSL2
+# Disco D: é acessível em /mnt/d/
+paths = [
+    "/mnt/d/MartinView"
+]
+
+# Extensões de vídeo suportadas
+video_extensions = ["mkv", "mp4", "avi", "mov", "wmv", "flv", "webm", "m4v", "m2ts"]
+
+# Padrões para ignorar
+ignore_patterns = [
+    "*.nfo",
+    "*.jpg",
+    "*.png",
+    "*.jpeg",
+    "*.txt",
+    "*.srt",
+    "*.sub",
+    "*sample*",
+    "*Sample*",
+    "*SAMPLE*",
+    "*.exe",
+    "*.iso"
+]
+
+[tmdb]
+# Obtenha sua API key em: https://www.themoviedb.org/settings/api
+api_key = "YOUR_TMDB_API_KEY_HERE"
+language = "pt-BR"
+
+[scanning]
+# Auto-scan ao iniciar a aplicação
+auto_scan_on_start = true
+
+# Intervalo de re-scan automático (em horas, 0 = desabilitado)
+rescan_interval = 24
+
+# Scan incremental (apenas novos arquivos)
+incremental = true
+
+# Número de workers paralelos para scan
+parallel_workers = 4
+
+# Notificar quando scan completar
+notify_on_complete = true
+
+[cache]
+# Diretório para cache de thumbnails
+thumbnails_path = "cache/thumbnails"
+
+# Tamanho máximo do cache em MB
+max_cache_size = 1000
+
+# Tempo de vida do cache (em segundos)
+cache_ttl = 2592000  # 30 dias
+
+[logging]
+# Nível de log: trace, debug, info, warn, error
+level = "info"
+
+# Log para arquivo
+log_to_file = true
+log_file_path = "logs/martinview.log"
+
+# Rotação de logs (em MB)
+log_max_size = 100
+
+[playback]
+# Auto-play próximo episódio
+auto_next = true
+
+# Countdown antes de auto-play (segundos)
+auto_next_countdown = 5
+
+# Salvar posição de reprodução
+save_position = true
+
+# Intervalo para salvar posição (segundos)
+save_position_interval = 30

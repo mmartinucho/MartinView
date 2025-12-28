@@ -1,0 +1,76 @@
+# Ignore Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# Ignore stremio-core (large external dependency)
+/stremio-core/
+
+# WASM
+stremio-core-web/pkg/
+*.wasm
+
+# Node.js / Frontend
+node_modules/
+dist/
+build/
+.cache/
+*.tsbuildinfo
+web/dist/
+web/node_modules/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Database & Storage
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+data/
+cache/
+logs/
+
+# Application Data
+martinview-data/
+thumbnails/
+
+# Environment & Config
+.env
+.env.local
+.env.production
+*.local
+config.toml
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Documentation builds
+docs/_build/
+site/
+
+# Coverage
+coverage/
+*.profraw
+*.profdata
+
+# Backup files
+*.bak
+*.backup
+
+# Client garbage (pasta existente)
+client_garbage/
