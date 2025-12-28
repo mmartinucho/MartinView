@@ -11,9 +11,16 @@ impl Database {
     pub async fn new(database_url: &str) -> Result<Self> {
         // Create database file and parent directories if they don't exist
         if database_url.starts_with("sqlite:") {
-            let path = database_url.strip_prefix("sqlite://").unwrap_or(database_url);
-            if let Some(parent) = Path::new(path).parent() {
-                tokio::fs::create_dir_all(parent).await?;
+            let path_str = database_url.strip_prefix("sqlite://").unwrap_or(database_url);
+            let path = Path::new(path_str);
+            if let Some(parent) = path.parent() {
+                if !parent.exists() {
+                     std::fs::create_dir_all(parent)?;
+                }
+            }
+            
+            if !path.exists() {
+                std::fs::File::create(path)?;
             }
         }
 

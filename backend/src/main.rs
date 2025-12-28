@@ -6,6 +6,8 @@ use tracing_subscriber;
 mod config;
 mod storage;
 mod api;
+mod scanner;
+mod tmdb;
 
 use config::AppConfig;
 
@@ -38,6 +40,10 @@ async fn main() -> std::io::Result<()> {
 
     info!("🚀 Starting server on {}:{}", host, port);
 
+    // Create App State
+    let config_data = web::Data::new(config.clone());
+    let db_data = web::Data::new(db);
+
     HttpServer::new(move || {
         let cors = Cors::default()
             .allow_any_origin()
@@ -46,7 +52,9 @@ async fn main() -> std::io::Result<()> {
 
         App::new()
             .wrap(cors)
-            .route("/api/health", web::get().to(health_check))
+            .app_data(config_data.clone())
+            .app_data(db_data.clone())
+            .configure(api::routes::config)
             .route("/", web::get().to(index))
     })
     .bind((host.as_str(), port))?
@@ -54,13 +62,7 @@ async fn main() -> std::io::Result<()> {
     .await
 }
 
-async fn health_check() -> impl Responder {
-    HttpResponse::Ok().json(serde_json::json!({
-        "status": "ok",
-        "version": env!("CARGO_PKG_VERSION"),
-        "service": "martinview-backend"
-    }))
-}
+
 
 async fn index() -> impl Responder {
     HttpResponse::Ok().body(
